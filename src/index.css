@@ -1,0 +1,809 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ♛ MANI ♛ | PORTFOLIO — LUXURY GOLD & CYBER-FUTURISTIC DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+  --font-display: 'Cinzel', 'Unbounded', serif;
+  --font-heading: 'Unbounded', 'Space Grotesk', sans-serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Default: Gold Premium Mode */
+  --bg-primary: #050507;
+  --bg-secondary: #0b0a08;
+  --bg-panel: rgba(16, 14, 10, 0.72);
+  --bg-panel-strong: rgba(12, 11, 8, 0.92);
+  --bg-elevated: rgba(26, 22, 14, 0.68);
+  --ink-primary: #f7f2e4;
+  --ink-secondary: #c9bfa6;
+  --ink-muted: #8a7f67;
+
+  --accent: #d4af37;
+  --accent-bright: #ffe89e;
+  --accent-deep: #8f6b10;
+  --accent-secondary: #ff9d2e;
+  --accent-rgb: 212, 175, 55;
+  --accent-sec-rgb: 255, 157, 46;
+
+  --border-subtle: rgba(212, 175, 55, 0.16);
+  --border-strong: rgba(212, 175, 55, 0.42);
+  --glow-intensity: 1;
+  --shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+/* 1. Gold Premium Mode */
+[data-theme="gold"] {
+  --bg-primary: #050507;
+  --bg-secondary: #0c0a06;
+  --bg-panel: rgba(17, 14, 9, 0.74);
+  --bg-panel-strong: rgba(12, 10, 7, 0.94);
+  --bg-elevated: rgba(29, 23, 13, 0.65);
+  --ink-primary: #f9f3e3;
+  --ink-secondary: #cfc3a6;
+  --ink-muted: #8e8268;
+  --accent: #d4af37;
+  --accent-bright: #fff0b3;
+  --accent-deep: #8c670d;
+  --accent-secondary: #f59e0b;
+  --accent-rgb: 212, 175, 55;
+  --accent-sec-rgb: 245, 158, 11;
+  --border-subtle: rgba(212, 175, 55, 0.17);
+  --border-strong: rgba(212, 175, 55, 0.45);
+}
+
+/* 2. Dark Mode (Stealth Carbon & Champagne Platinum) */
+[data-theme="dark"] {
+  --bg-primary: #080a0f;
+  --bg-secondary: #0e121b;
+  --bg-panel: rgba(16, 20, 29, 0.76);
+  --bg-panel-strong: rgba(11, 14, 21, 0.94);
+  --bg-elevated: rgba(24, 30, 44, 0.68);
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #b6c2d2;
+  --ink-muted: #707f94;
+  --accent: #e2c275;
+  --accent-bright: #fff4d2;
+  --accent-deep: #9c7b32;
+  --accent-secondary: #60a5fa;
+  --accent-rgb: 226, 194, 117;
+  --accent-sec-rgb: 96, 165, 250;
+  --border-subtle: rgba(226, 194, 117, 0.15);
+  --border-strong: rgba(226, 194, 117, 0.38);
+}
+
+/* 3. Light Mode (Imperial Alabaster & Burnished Gold) */
+[data-theme="light"] {
+  --bg-primary: #f7f3e8;
+  --bg-secondary: #efe8d5;
+  --bg-panel: rgba(255, 253, 248, 0.84);
+  --bg-panel-strong: rgba(255, 252, 245, 0.96);
+  --bg-elevated: rgba(246, 238, 220, 0.85);
+  --ink-primary: #18130a;
+  --ink-secondary: #4a3f2c;
+  --ink-muted: #7a6b51;
+  --accent: #a6780e;
+  --accent-bright: #ca961c;
+  --accent-deep: #6e4e05;
+  --accent-secondary: #b45309;
+  --accent-rgb: 166, 120, 14;
+  --accent-sec-rgb: 180, 83, 9;
+  --border-subtle: rgba(166, 120, 14, 0.2);
+  --border-strong: rgba(166, 120, 14, 0.46);
+  --shadow-panel: 0 18px 42px rgba(92, 68, 14, 0.12);
+}
+
+/* 4. Cyber Neon Mode */
+[data-theme="cyber"] {
+  --bg-primary: #040713;
+  --bg-secondary: #080f26;
+  --bg-panel: rgba(10, 18, 40, 0.75);
+  --bg-panel-strong: rgba(7, 13, 30, 0.94);
+  --bg-elevated: rgba(16, 29, 62, 0.68);
+  --ink-primary: #ecfeff;
+  --ink-secondary: #a5d8e6;
+  --ink-muted: #608ca1;
+  --accent: #00f0ff;
+  --accent-bright: #9efaff;
+  --accent-deep: #008ca3;
+  --accent-secondary: #ff2a85;
+  --accent-rgb: 0, 240, 255;
+  --accent-sec-rgb: 255, 42, 133;
+  --border-subtle: rgba(0, 240, 255, 0.18);
+  --border-strong: rgba(0, 240, 255, 0.48);
+}
+
+/* 5. RGB Mode */
+[data-theme="rgb"] {
+  --bg-primary: #05050a;
+  --bg-secondary: #0b0b16;
+  --bg-panel: rgba(13, 13, 24, 0.76);
+  --bg-panel-strong: rgba(9, 9, 18, 0.94);
+  --bg-elevated: rgba(21, 21, 38, 0.7);
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #7c8aa0;
+  --border-subtle: rgba(var(--accent-rgb), 0.24);
+  --border-strong: rgba(var(--accent-rgb), 0.55);
+}
+
+/* Base Reset & Smooth Scrolling */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.45s ease, color 0.35s ease;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.9);
+  color: #050507;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent), var(--accent-deep));
+  border-radius: 999px;
+}
+
+/* Typography Helpers */
+.font-display-luxury {
+  font-family: var(--font-display);
+}
+.font-heading-cyber {
+  font-family: var(--font-heading);
+}
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Metallic Gold / Dynamic Accent Text Gradient */
+.text-metallic-accent {
+  background: linear-gradient(
+    135deg,
+    var(--accent-bright) 0%,
+    var(--accent) 45%,
+    var(--accent-secondary) 78%,
+    var(--accent-bright) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: liquidGoldFlow 6s linear infinite;
+}
+
+[data-theme="rgb"] .text-metallic-accent {
+  background: linear-gradient(
+    90deg,
+    #ff2a6d,
+    #ffbe0b,
+    #00f5d4,
+    #00bbf9,
+    #9b5de5,
+    #ff2a6d
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: liquidGoldFlow 4.5s linear infinite;
+}
+
+@keyframes liquidGoldFlow {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Ambient Scene Overlays */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.lighting-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      65% 45% at 50% -8%,
+      rgba(var(--accent-rgb), calc(0.16 * var(--glow-intensity))),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 45% at 92% 88%,
+      rgba(var(--accent-sec-rgb), calc(0.11 * var(--glow-intensity))),
+      transparent 72%
+    ),
+    radial-gradient(
+      45% 40% at 8% 60%,
+      rgba(var(--accent-rgb), calc(0.08 * var(--glow-intensity))),
+      transparent 70%
+    );
+  transition: background 0.5s ease;
+}
+
+.lighting-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(var(--accent-rgb), calc(0.06 * var(--glow-intensity))) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--accent-rgb), calc(0.06 * var(--glow-intensity))) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+}
+
+.lighting-rgb-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 45% at 15% 15%, rgba(255, 0, 110, calc(0.14 * var(--glow-intensity))), transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, rgba(0, 245, 212, calc(0.14 * var(--glow-intensity))), transparent 70%),
+    radial-gradient(55% 50% at 50% 90%, rgba(131, 56, 236, calc(0.14 * var(--glow-intensity))), transparent 70%);
+  animation: auraBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes auraBreath {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   PREMIUM GLASSMORPHISM CARDS & DYNAMIC GLOW EDGES
+   ========================================================================== */
+.luxury-glass {
+  position: relative;
+  background: var(--bg-panel);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    var(--shadow-panel),
+    0 0 calc(28px * var(--glow-intensity)) rgba(var(--accent-rgb), 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.38s ease,
+    background-color 0.35s ease;
+}
+
+.luxury-glass-interactive {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxury-glass-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(var(--accent-rgb), calc(0.15 * var(--glow-intensity))),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.luxury-glass-interactive:hover::before {
+  opacity: 1;
+}
+
+.luxury-glass-interactive:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow:
+    var(--shadow-panel),
+    0 0 calc(34px * var(--glow-intensity)) rgba(var(--accent-rgb), 0.18),
+    inset 0 1px 0 rgba(var(--accent-rgb), 0.28);
+}
+
+[data-theme="rgb"] .luxury-glass-interactive:hover {
+  border-color: rgba(0, 245, 212, 0.65);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.7),
+    0 0 calc(32px * var(--glow-intensity)) rgba(255, 42, 109, 0.22),
+    0 0 calc(48px * var(--glow-intensity)) rgba(0, 245, 212, 0.18);
+}
+
+/* ==========================================================================
+   PROFILE FRAME — GOLDEN LIGHTING, RGB RING, ORBITAL NEON & GLITCH MODES
+   ========================================================================== */
+.profile-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer Orbital Dashed Ring */
+.profile-orbit-outer {
+  position: absolute;
+  inset: -18px;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(var(--accent-rgb), 0.55);
+  box-shadow: 0 0 calc(26px * var(--glow-intensity)) rgba(var(--accent-rgb), 0.22);
+  animation: spinSlow 22s linear infinite;
+  pointer-events: none;
+}
+
+/* Counter-rotating Cyber Arc Ring */
+.profile-orbit-inner {
+  position: absolute;
+  inset: -9px;
+  border-radius: 9999px;
+  padding: 3px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--accent-bright) 70deg,
+    var(--accent) 140deg,
+    transparent 200deg,
+    var(--accent-secondary) 290deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spinReverse 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Prismatic RGB Edge Rim around Profile Frame */
+.profile-rgb-rim {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  padding: 2px;
+  background: conic-gradient(
+    from 180deg,
+    #d4af37,
+    #ff2a6d,
+    #00f0ff,
+    #ffe89e,
+    #8338ec,
+    #d4af37
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  animation: spinSlow 6s linear infinite;
+  pointer-events: none;
+}
+
+.profile-stage:hover .profile-image-main {
+  animation: subtleImageGlitch 1.6s infinite;
+}
+
+/* Mode: RGB Prism Ring */
+.profile-mode-rgb .profile-orbit-inner {
+  background: conic-gradient(
+    from 0deg,
+    #ff0055,
+    #ffbe0b,
+    #00f5d4,
+    #00bbf9,
+    #8338ec,
+    #ff0055
+  );
+  animation: spinSlow 3.4s linear infinite;
+}
+
+.profile-mode-rgb .profile-aura {
+  background: conic-gradient(
+    from 90deg,
+    rgba(255, 0, 85, 0.55),
+    rgba(255, 190, 11, 0.55),
+    rgba(0, 245, 212, 0.55),
+    rgba(131, 56, 236, 0.55),
+    rgba(255, 0, 85, 0.55)
+  );
+  animation: spinReverse 5s linear infinite;
+}
+
+/* Mode: Cyber Pulse */
+.profile-mode-cyber .profile-orbit-inner {
+  background: conic-gradient(
+    from 0deg,
+    #00f0ff,
+    transparent 95deg,
+    #ff2a85 180deg,
+    transparent 275deg,
+    #00f0ff 360deg
+  );
+  animation: spinSlow 4.2s linear infinite;
+}
+
+.profile-mode-cyber .profile-aura {
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.55), rgba(255, 42, 133, 0.35), transparent 72%);
+}
+
+/* Mode: Royal Gold */
+.profile-mode-gold .profile-aura {
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 158, 0.58) 0%,
+    rgba(212, 175, 55, 0.38) 45%,
+    transparent 74%
+  );
+}
+
+/* Mode: Glitch Overdrive */
+.profile-mode-glitch .profile-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 240, 255, 0.12) 0px,
+    rgba(0, 240, 255, 0.12) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  mix-blend-mode: screen;
+  animation: profileGlitchFlash 2.8s steps(2, end) infinite;
+  pointer-events: none;
+}
+
+.profile-mode-glitch .profile-image-main {
+  animation: subtleImageGlitch 4s infinite;
+}
+
+/* Mode: Stealth Halo */
+.profile-mode-stealth .profile-orbit-outer {
+  opacity: 0.28;
+}
+.profile-mode-stealth .profile-aura {
+  opacity: 0.25;
+}
+
+.profile-aura {
+  position: absolute;
+  inset: -24px;
+  border-radius: 9999px;
+  filter: blur(calc(26px * var(--glow-intensity)));
+  opacity: calc(0.75 * var(--glow-intensity));
+  z-index: 0;
+  pointer-events: none;
+  transition: all 0.45s ease;
+}
+
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes profileGlitchFlash {
+  0%, 86%, 100% {
+    opacity: 0.12;
+    transform: translate(0, 0);
+  }
+  88% {
+    opacity: 0.65;
+    transform: translate(-3px, 1px);
+  }
+  91% {
+    opacity: 0.45;
+    transform: translate(3px, -2px);
+  }
+  93% {
+    opacity: 0.15;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes subtleImageGlitch {
+  0%, 90%, 100% {
+    filter: contrast(1.04) saturate(1.06);
+    transform: translate(0, 0) scale(1);
+  }
+  92% {
+    filter: contrast(1.22) hue-rotate(18deg);
+    transform: translate(-2px, 1px) scale(1.01);
+  }
+  94% {
+    filter: contrast(1.18) hue-rotate(-18deg);
+    transform: translate(2px, -1px) scale(1.01);
+  }
+}
+
+/* ==========================================================================
+   FUTURISTIC GLITCH TEXT EFFECT
+   ========================================================================== */
+.cyber-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.cyber-glitch::before,
+.cyber-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.cyber-glitch::before {
+  color: #00f0ff;
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 0 36%);
+  animation: glitchSliceTop 4.2s infinite linear alternate-reverse;
+}
+
+.cyber-glitch::after {
+  color: #ff2a6d;
+  z-index: -2;
+  clip-path: polygon(0 64%, 100% 64%, 100% 100%, 0 100%);
+  animation: glitchSliceBottom 3.6s infinite linear alternate-reverse;
+}
+
+@keyframes glitchSliceTop {
+  0%, 84%, 100% {
+    transform: translate(0, 0);
+  }
+  86% {
+    transform: translate(-2.5px, -1px);
+  }
+  90% {
+    transform: translate(2.5px, 1px);
+  }
+  94% {
+    transform: translate(-1.5px, 0);
+  }
+}
+
+@keyframes glitchSliceBottom {
+  0%, 82%, 100% {
+    transform: translate(0, 0);
+  }
+  85% {
+    transform: translate(2.5px, 1px);
+  }
+  89% {
+    transform: translate(-2.5px, -1px);
+  }
+  93% {
+    transform: translate(1.5px, 0);
+  }
+}
+
+/* ==========================================================================
+   LUXURY LIQUID GOLD / NEON BUTTONS
+   ========================================================================== */
+.btn-luxury-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--accent-bright) 0%,
+    var(--accent) 50%,
+    var(--accent-deep) 100%
+  );
+  color: #070604;
+  font-weight: 700;
+  box-shadow:
+    0 8px 28px rgba(var(--accent-rgb), calc(0.35 * var(--glow-intensity))),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+.btn-luxury-primary::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: rotate(24deg);
+  transition: left 0.65s ease;
+}
+
+.btn-luxury-primary:hover::after {
+  left: 145%;
+}
+
+.btn-luxury-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 36px rgba(var(--accent-rgb), calc(0.52 * var(--glow-intensity))),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.btn-luxury-outline {
+  position: relative;
+  background: rgba(var(--accent-rgb), 0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  transition: all 0.28s ease;
+}
+
+.btn-luxury-outline:hover {
+  background: rgba(var(--accent-rgb), 0.15);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 calc(24px * var(--glow-intensity)) rgba(var(--accent-rgb), 0.25);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.72s cubic-bezier(0.2, 0.75, 0.2, 1),
+    transform 0.72s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skill Progress Bar Shimmer */
+.skill-bar-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: barShimmer 2.8s infinite;
+}
+
+@keyframes barShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ==========================================================================
+   SOCIAL PLATFORM INDIVIDUAL NEON SIGNATURES
+   ========================================================================== */
+.social-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(var(--plat-rgb, var(--accent-rgb)), 0.32);
+  box-shadow:
+    var(--shadow-panel),
+    0 0 calc(22px * var(--glow-intensity)) rgba(var(--plat-rgb, var(--accent-rgb)), 0.12);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.social-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(var(--plat-rgb, var(--accent-rgb)), calc(0.2 * var(--glow-intensity))),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.social-card:hover::before {
+  opacity: 1;
+}
+
+.social-card:hover {
+  transform: translateY(-6px) scale(1.012);
+  border-color: rgba(var(--plat-rgb, var(--accent-rgb)), 0.78);
+  box-shadow:
+    var(--shadow-panel),
+    0 0 calc(38px * var(--glow-intensity)) rgba(var(--plat-rgb, var(--accent-rgb)), 0.32),
+    inset 0 1px 0 rgba(var(--plat-rgb, var(--accent-rgb)), 0.38);
+}
+
+.social-card:active {
+  transform: translateY(-1px) scale(0.988);
+}
+
+select option {
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+}
+
+/* Logo Crown Halo */
+.crown-halo {
+  filter: drop-shadow(0 0 calc(10px * var(--glow-intensity)) rgba(var(--accent-rgb), 0.8));
+}
+
+/* ==========================================================================
+   GLOBAL ANIMATION DISABLE OVERRIDE (ACCESSIBILITY & USER PREFERENCE)
+   ========================================================================== */
+[data-animations="off"] *,
+[data-animations="off"] *::before,
+[data-animations="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+[data-animations="off"] .reveal-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
